@@ -80,9 +80,9 @@ def escape(to_escape, safe=SAFE, escape_char=ESCAPE_CHAR, allow_collisions=False
     chars = []
     for c in to_escape:
         if c in safe:
-            chars.append(c)
-        else:
             chars.append(_escape_char(c, escape_char))
+        else:
+            chars.append(c)
     return u''.join(chars)
 
 
