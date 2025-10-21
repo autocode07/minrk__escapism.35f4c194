@@ -92,7 +92,9 @@ def _unescape_char(m):
     Used as a callback in pattern.subn. `m.group(1)` must be a single byte in hex,
     e.g. `a4` or `ff`.
     """
-    return _bchr(int(m.group(1), 16))
+    hex_str = m.group(1).decode('utf8')
+    byte_val = int(hex_str, 16)
+    return _bchr(byte_val)
 
 
 def unescape(escaped, escape_char=ESCAPE_CHAR):
